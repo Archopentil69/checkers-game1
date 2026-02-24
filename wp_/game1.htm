@@ -1,0 +1,201 @@
+﻿<html><head><meta name="generator" content="ToSha 8.0.2.6">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<title></title>
+<STYLE TYPE="text/css">
+<!--
+A:visited {text-decoration: none}
+A:link {text-decoration: none}
+.l1 {color:12326D;}
+.l2 {color:7B5A04;}
+.l3 {font-style: italic; color:A4DDA9;}
+.l4 {color:008080;}
+//-->
+</STYLE><SCRIPT language="JavaScript" type="text/javascript">
+<!--
+var plight = new Image(); plight.src="../pics/light.gif";
+var pdark = new Image(); pdark.src="../pics/dark.gif";
+var pw = new Image(); pw.src="../pics/w.gif";
+var pb = new Image(); pb.src="../pics/b.gif";
+var pwk = new Image(); pwk.src="../pics/wk.gif";
+var pbk = new Image(); pbk.src="../pics/bk.gif";
+var autoplay = false;
+var rev = false;
+var totalmoves=42
+var cur=0;
+var boardsize=64;
+var m = new Array(totalmoves);
+
+m[0]=["0303030330303030030303031010101001010101202020200202020220202020",0,1];
+m[1]=["0303030330303030030303031010101002010101102020200202020220202020",0,2];
+m[2]=["0303030330303030030301031010103002010101102020200202020220202020",1,3];
+m[3]=["0303030330303030030301031020103001010101102020200202020220202020",2,4];
+m[4]=["0303030330303030030101031010103003010101102020200202020220202020",3,5];
+m[5]=["0303030330303030030101032010103001010101101020200202020220202020",4,6];
+m[6]=["0303030330303030030101032010101001010103101020200202020220202020",5,7];
+m[7]=["0303030330303030030101032010101001010103102020200102020220202020",6,8];
+m[8]=["0303030330303010030103032010101001010103102020200102020220202020",7,9];
+m[9]=["0303030330303010030103032010101001020103101020200102020220202020",8,10];
+m[10]=["0303030330303010030101032010103001020103101020200102020220202020",9,11];
+m[11]=["0303030330303010030101032010103001020103102020200101020220202020",10,12];
+m[12]=["0303030330301010030301032010103001020103102020200101020220202020",11,13];
+m[13]=["0303030330301010030301032010103001020203102020100101020220202020",12,14];
+m[14]=["0303030330301010030101032030103001020203102020100101020220202020",13,15];
+m[15]=["0303030330301010030101032030103001020203102020100201020210202020",14,16];
+m[16]=["0303030330301010030101032010103003020203102020100201020210202020",15,17];
+m[17]=["0303030330301010030101032010103003020203202020100101020210202020",16,18];
+m[18]=["0303030330301010030101032010103001020203201020100103020210202020",17,19];
+m[19]=["0303030330301010030101032010103001020203202020100101020210201020",18,20];
+m[20]=["0303030130301030030101032010103001020203202020100101020210201020",19,21];
+m[21]=["0303030130301030030101032010103001020203202020200101020110201020",20,22];
+m[22]=["0303030130301030010101032030103001020203202020200101020110201020",21,23];
+m[23]=["0303030130301030020101032010103001010203202020200101020110201020",22,24];
+m[24]=["0303030110301030010101032030103001010203202020200101020110201020",23,25];
+m[25]=["0303030110301030010101032030103002010203201020200101020110201020",24,26];
+m[26]=["0303030110101030010301032030103002010203201020200101020110201020",25,27];
+m[27]=["0303030110101030010301032030103002010203201020200201020110101020",26,28];
+m[28]=["0303030110101010010303032030103002010203201020200201020110101020",27,29];
+m[29]=["0303030110101010010303032030103002010203202020200101020110101020",28,30];
+m[30]=["0303010110101030010303032030103002010203202020200101020110101020",29,31];
+m[31]=["0303010110101030010303032030103002020203201020200101020110101020",30,32];
+m[32]=["0103010130101030010303032030103002020203201020200101020110101020",31,33];
+m[33]=["0103010130101030020303032010103002010203201020200101020110101020",32,34];
+m[34]=["0103010110101030010303032030103002010203201020200101020110101020",33,35];
+m[35]=["0103010110101030010303032030103002020203201010200101020110101020",34,36];
+m[36]=["0103010110101030010303032010103002010203201030200101020110101020",35,37];
+m[37]=["0103010110101030010303032010103002010103201010200102020110101020",36,38];
+m[38]=["0103010110101030010103032030103002010103201010200102020110101020",37,39];
+m[39]=["0103010110101030010203032010103001010103201010200102020110101020",38,40];
+m[40]=["0103010110101030010201032010303001010103201010200102020110101020",39,41];
+m[41]=["0103010110101030010101032010103001010203201010200102020110101020",40,42];
+m[42]=["0103010110101030010101032010101001010103201010200101020110501020",41,42];
+document.onkeydown = Pressed;
+function Pressed() {
+p = event.keyCode;
+if (p==37) back();
+if (p==39) next();
+}
+function to(move) {
+for(x=0; x<64; x++)
+{ if (rev){a=m[move][0].charAt(63-x)} else {a=m[move][0].charAt(x)};
+if (a=="0") document.images[x].src=plight.src;
+if (a=="1") document.images[x].src=pdark.src;
+if (a=="2") document.images[x].src=pw.src;
+if (a=="3") document.images[x].src=pb.src;
+if (a=="4") document.images[x].src=pwk.src;
+if (a=="5") document.images[x].src=pbk.src; }
+if (cur!=0) document.anchors[cur-1].style.background="";
+if (move!=0) document.anchors[move-1].style.background="Silver";
+cur=move;  } ;
+function next() {
+to(m[cur][2]); }
+function back() {
+to(m[cur][1]); }
+function end() {
+to(totalmoves-1); }
+function dorev() {
+rev=!rev; to(cur) }
+ function play() {
+ if (autoplay) { next();
+ window.setTimeout("play()",1000);
+ if (m[cur][2]==cur) { autoplay=false;
+ document.forms[0].elements[4].value="play"; } } }
+ function doplay() {
+ autoplay=!autoplay;
+ if (autoplay) { play();
+ document.forms[0].elements[4].value="stop"; }
+ else document.forms[0].elements[4].value="play"; }
+-->
+</script></head>
+<body onload="javascript:to(0)" bgcolor=C0C0C0>
+<table border="0" cellpadding="10">
+<tr>
+ <td valign=top width="280">
+<p align=center>
+
+<table align="center" border="1" cellpadding="1" cellspacing="0" style="border: 1px solid black;">
+<tbody>
+<tr>
+<td><img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br></td>
+</tr>
+</tbody>
+</table>
+</p>
+		<center><form>
+		<input type=button value="|<" onclick=to(0);>
+		<input type=button value="<" onclick=back();>
+		<input type=button value=">"  onclick=next();>
+		<input type=button value=">|" onclick=end();>
+		<input type=button value="play" onclick=doplay();>
+		<input type=button value="rev." onclick=dorev();>
+		</form></center>
+<hr>
+<center><i><b>Created with <a href="http://samarafed.ucoz.ru/index/0-22" target="_blank"><font color=blue><u>ToSha 8.0.2.6</u></font></a></b></I><br></center>
+<hr>
+
+<br>
+<a href="game1.htm" target=game>1. Maneater - VIKAN</a> 0-2<br>
+<font size=-1>(?, ?, [1.1], 25.02.2026)</font><br>
+
+ </td>
+ <td valign=top>
+<center><b><font size=+1>
+Maneater - VIKAN
+</b></font><br><i>
+?, ? [0-2] 25.02.2026
+</i><br></center>
+<p align=justify>
+<div class="l4">
+<a href="javascript:to(1)" class="l1" name="0"><b>1.a3-b4 </b></a>
+<a href="javascript:to(2)" class="l1" name="0"><b>f6-g5</b></a>
+<a href="javascript:to(3)" class="l1" name="0"><b>2.b4-c5 </b></a>
+<a href="javascript:to(4)" class="l1" name="0"><b>d6:b4</b></a>
+<a href="javascript:to(5)" class="l1" name="0"><b>3.c3:a5 </b></a>
+<a href="javascript:to(6)" class="l1" name="0"><b>g5-h4</b></a>
+<a href="javascript:to(7)" class="l1" name="0"><b>4.b2-c3 </b></a>
+<a href="javascript:to(8)" class="l1" name="0"><b>g7-f6</b></a>
+<a href="javascript:to(9)" class="l1" name="0"><b>5.c3-d4 </b></a>
+<a href="javascript:to(10)" class="l1" name="0"><b>f6-g5</b></a>
+<a href="javascript:to(11)" class="l1" name="0"><b>6.d2-c3 </b></a>
+<a href="javascript:to(12)" class="l1" name="0"><b>e7-d6</b></a>
+<a href="javascript:to(13)" class="l1" name="0"><b>7.g3-f4 </b></a>
+<a href="javascript:to(14)" class="l1" name="0"><b>d6-c5</b></a>
+<a href="javascript:to(15)" class="l1" name="0"><b>8.a1-b2 </b></a>
+<a href="javascript:to(16)" class="l1" name="0"><b>c5-b4</b></a>
+<a href="javascript:to(17)" class="l1" name="0"><b>9.b2-a3 </b></a>
+<a href="javascript:to(18)" class="l1" name="0"><b>b4:d2</b></a>
+<a href="javascript:to(19)" class="l1" name="0"><b>10.e1:c3 </b></a>
+<a href="javascript:to(20)" class="l1" name="0"><b>h8-g7</b></a>
+<a href="javascript:to(21)" class="l1" name="0"><b>11.h2-g3 </b></a>
+<a href="javascript:to(22)" class="l1" name="0"><b>b6-c5</b></a>
+<a href="javascript:to(23)" class="l1" name="0"><b>12.d4:b6 </b></a>
+<a href="javascript:to(24)" class="l1" name="0"><b>a7:c5</b></a>
+<a href="javascript:to(25)" class="l1" name="0"><b>13.c3-b4 </b></a>
+<a href="javascript:to(26)" class="l1" name="0"><b>c7-d6</b></a>
+<a href="javascript:to(27)" class="l1" name="0"><b>14.c1-b2 </b></a>
+<a href="javascript:to(28)" class="l1" name="0"><b>g7-f6</b></a>
+<a href="javascript:to(29)" class="l1" name="0"><b>15.b2-c3 </b></a>
+<a href="javascript:to(30)" class="l1" name="0"><b>f8-g7</b></a>
+<a href="javascript:to(31)" class="l1" name="0"><b>16.c3-d4 </b></a>
+<a href="javascript:to(32)" class="l1" name="0"><b>b8-a7</b></a>
+<a href="javascript:to(33)" class="l1" name="0"><b>17.d4:b6 </b></a>
+<a href="javascript:to(34)" class="l1" name="0"><b>a7:c5</b></a>
+<a href="javascript:to(35)" class="l1" name="0"><b>18.e3-d4 </b></a>
+<a href="javascript:to(36)" class="l1" name="0"><b>c5:e3</b></a>
+<a href="javascript:to(37)" class="l1" name="0"><b>19.f4:d2 </b></a>
+<a href="javascript:to(38)" class="l1" name="0"><b>d6-c5</b></a>
+<a href="javascript:to(39)" class="l1" name="0"><b>20.b4:d6 </b></a>
+<a href="javascript:to(40)" class="l1" name="0"><b>f6-e5</b></a>
+<a href="javascript:to(41)" class="l1" name="0"><b>21.d6:f4 </b></a>
+<a href="javascript:to(42)" class="l1" name="0"><b>g5:c1</b></a>
+
+<b>0-2
+</b><br>
+<p align=right><font size=-1><i>Scripts of the program the Aurora are used <a href="http://aurora.shashki.com" target="_blank"><font color=red><u>Site Aurora Borealis</u></I></font></A><br></font></body></html>
+</div></td></tr><table></body></html>
