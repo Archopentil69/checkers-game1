@@ -1,0 +1,239 @@
+﻿<html><head><meta name="generator" content="ToSha 8.0.2.6">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<title></title>
+<STYLE TYPE="text/css">
+<!--
+A:visited {text-decoration: none}
+A:link {text-decoration: none}
+.l1 {color:12326D;}
+.l2 {color:7B5A04;}
+.l3 {font-style: italic; color:A4DDA9;}
+.l4 {color:008080;}
+//-->
+</STYLE><SCRIPT language="JavaScript" type="text/javascript">
+<!--
+var plight = new Image(); plight.src="../pics/light.gif";
+var pdark = new Image(); pdark.src="../pics/dark.gif";
+var pw = new Image(); pw.src="../pics/w.gif";
+var pb = new Image(); pb.src="../pics/b.gif";
+var pwk = new Image(); pwk.src="../pics/wk.gif";
+var pbk = new Image(); pbk.src="../pics/bk.gif";
+var autoplay = false;
+var rev = false;
+var totalmoves=55
+var cur=0;
+var boardsize=64;
+var m = new Array(totalmoves);
+
+m[0]=["0303030330303030030303031010101001010101202020200202020220202020",0,1];
+m[1]=["0303030330303030030303031010101002010101102020200202020220202020",0,2];
+m[2]=["0303030330303030030301031010103002010101102020200202020220202020",1,3];
+m[3]=["0303030330303030030301031020103001010101102020200202020220202020",2,4];
+m[4]=["0303030330303030030101031010103003010101102020200202020220202020",3,5];
+m[5]=["0303030330303030030101032010103001010101101020200202020220202020",4,6];
+m[6]=["0303030330303030010101032030103001010101101020200202020220202020",5,7];
+m[7]=["0303030330303030010101032030103001010101102020200102020220202020",6,8];
+m[8]=["0303030330303030010101032010103003010101102020200102020220202020",7,9];
+m[9]=["0303030330303030010101032010103003020101101020200102020220202020",8,10];
+m[10]=["0303030330303030010101032010103001020101301020200102020220202020",9,11];
+m[11]=["0303030330303030010101032010103001020201301020100102020220202020",10,12];
+m[12]=["0303030330303010010103032010103001020201301020100102020220202020",11,13];
+m[13]=["0303030330303010010103032010103001020201301020100202020210202020",12,14];
+m[14]=["0303010330303030010103032010103001020201301020100202020210202020",13,15];
+m[15]=["0303010330303030010103032010103001020201302020100201020210202020",14,16];
+m[16]=["0303010330303030010103032010101001020203302020100201020210202020",15,17];
+m[17]=["0303010330303030010103032010101001020203302020100202020210201020",16,18];
+m[18]=["0303010330303030010101032010103001020203302020100202020210201020",17,19];
+m[19]=["0303010330303030010101032020103001010203302020100202020210201020",18,20];
+m[20]=["0303010330303030010101032020103001010201302020300202020210201020",19,21];
+m[21]=["0303010330303030010102032020101001010201302020100202010210201020",20,22];
+m[22]=["0303010330303010010101032020101001010101302020300202010210201020",21,23];
+m[23]=["0303010330303010010101032020101001010201302020100202010110201020",22,24];
+m[24]=["0303010330103010030101032020101001010201302020100202010110201020",23,25];
+m[25]=["0303010330203010010101031020101001010201302020100202010110201020",24,26];
+m[26]=["0301010330103010010101031010101001010201302010100202030110201020",25,27];
+m[27]=["0301010330103010010101031010101001010201302020100202010110201010",26,28];
+m[28]=["0301010130103030010101031010101001010201302020100202010110201010",27,29];
+m[29]=["0301010130103030010101031010101001020201302010100202010110201010",28,30];
+m[30]=["0101010130303030010101031010101001020201302010100202010110201010",29,31];
+m[31]=["0101010130303030010101031020101001010201302010100202010110201010",30,32];
+m[32]=["0101010130303010010103031020101001010201302010100202010110201010",31,33];
+m[33]=["0101010130303010010103031020101001020201301010100202010110201010",32,34];
+m[34]=["0101010130303010010101031020103001020201301010100202010110201010",33,35];
+m[35]=["0101010130303010010101031020203001010201301010100202010110201010",34,36];
+m[36]=["0101010130303010010101031020201001010101301030100202010110201010",35,37];
+m[37]=["0101010130303010010101031020201001010201301010100201010110201010",36,38];
+m[38]=["0101010130301010010103031020201001010201301010100201010110201010",37,39];
+m[39]=["0101010130301020010101031020101001010201301010100201010110201010",38,40];
+m[40]=["0101030130301010010101011020101001010201301010100201010110201010",39,41];
+m[41]=["0101030130301010010101011020201001010101301010100201010110201010",40,42];
+m[42]=["0101030130101010030101011020201001010101301010100201010110201010",41,43];
+m[43]=["0101030130101010030201011010201001010101301010100201010110201010",42,44];
+m[44]=["0101030130101010010201011030201001010101301010100201010110201010",43,45];
+m[45]=["0101030130101010010101011010201002010101301010100201010110201010",44,46];
+m[46]=["0101030130101010010101011030201001010101101010100201010110201010",45,47];
+m[47]=["0101030130101010010102011030101001010101101010100201010110201010",46,48];
+m[48]=["0101030110101010030102011030101001010101101010100201010110201010",47,49];
+m[49]=["0101030110101010030102011030101001010101102010100101010110201010",48,50];
+m[50]=["0101030110101010010102013030101001010101102010100101010110201010",49,51];
+m[51]=["0101030110101010010102013030101001010101102010100102010110101010",50,52];
+m[52]=["0101030110101010010102013010101003010101102010100102010110101010",51,53];
+m[53]=["0101030110101010010102013010101003020101101010100102010110101010",52,54];
+m[54]=["0101030110101010010102013010101001020101301010100102010110101010",53,55];
+m[55]=["0101030110101010010102013010101001020101302010100101010110101010",54,55];
+document.onkeydown = Pressed;
+function Pressed() {
+p = event.keyCode;
+if (p==37) back();
+if (p==39) next();
+}
+function to(move) {
+for(x=0; x<64; x++)
+{ if (rev){a=m[move][0].charAt(63-x)} else {a=m[move][0].charAt(x)};
+if (a=="0") document.images[x].src=plight.src;
+if (a=="1") document.images[x].src=pdark.src;
+if (a=="2") document.images[x].src=pw.src;
+if (a=="3") document.images[x].src=pb.src;
+if (a=="4") document.images[x].src=pwk.src;
+if (a=="5") document.images[x].src=pbk.src; }
+if (cur!=0) document.anchors[cur-1].style.background="";
+if (move!=0) document.anchors[move-1].style.background="Silver";
+cur=move;  } ;
+function next() {
+to(m[cur][2]); }
+function back() {
+to(m[cur][1]); }
+function end() {
+to(totalmoves-1); }
+function dorev() {
+rev=!rev; to(cur) }
+ function play() {
+ if (autoplay) { next();
+ window.setTimeout("play()",1000);
+ if (m[cur][2]==cur) { autoplay=false;
+ document.forms[0].elements[4].value="play"; } } }
+ function doplay() {
+ autoplay=!autoplay;
+ if (autoplay) { play();
+ document.forms[0].elements[4].value="stop"; }
+ else document.forms[0].elements[4].value="play"; }
+-->
+</script></head>
+<body onload="javascript:to(0)" bgcolor=C0C0C0>
+<table border="0" cellpadding="10">
+<tr>
+ <td valign=top width="280">
+<p align=center>
+
+<table align="center" border="1" cellpadding="1" cellspacing="0" style="border: 1px solid black;">
+<tbody>
+<tr>
+<td><img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br>
+<img><img><img><img><img><img><img><img><br></td>
+</tr>
+</tbody>
+</table>
+</p>
+		<center><form>
+		<input type=button value="|<" onclick=to(0);>
+		<input type=button value="<" onclick=back();>
+		<input type=button value=">"  onclick=next();>
+		<input type=button value=">|" onclick=end();>
+		<input type=button value="play" onclick=doplay();>
+		<input type=button value="rev." onclick=dorev();>
+		</form></center>
+<hr>
+<center><i><b>Created with <a href="http://samarafed.ucoz.ru/index/0-22" target="_blank"><font color=blue><u>ToSha 8.0.2.6</u></font></a></b></I><br></center>
+<hr>
+
+<br>
+<a href="game1.htm" target=game>1. VIKAN - Taris</a> 2-0<br>
+<font size=-1>(Матч без которого бы VIKAN никогда бы не засветилась в газете "Унiверсiтэт", ?, [1.1], 15.01.2026)</font><br>
+
+ </td>
+ <td valign=top>
+<center><b><font size=+1>
+VIKAN - Taris
+</b></font><br><i>
+Матч без которого бы VIKAN никогда бы не засветилась в газете "Унiверсiтэт", ? [2-0] 15.01.2026
+</i><br></center>
+<p align=justify>
+<div class="l4">
+<a href="javascript:to(1)" class="l1" name="0"><b>1.a3-b4 </b></a>
+<a href="javascript:to(2)" class="l1" name="0"><b>f6-g5</b></a>
+<a href="javascript:to(3)" class="l1" name="0"><b>2.b4-c5 </b></a>
+<a href="javascript:to(4)" class="l1" name="0"><b>d6:b4</b></a>
+<a href="javascript:to(5)" class="l1" name="0"><b>3.c3:a5 </b></a>
+<a href="javascript:to(6)" class="l1" name="0"><b>b6-c5</b></a>
+<a href="javascript:to(7)" class="l1" name="0"><b>4.b2-c3 </b></a>
+<a href="javascript:to(8)" class="l1" name="0"><b>c5-b4</b></a>
+<a href="javascript:to(9)" class="l1" name="0"><b>5.c3-d4 </b></a>
+<a href="javascript:to(10)" class="l1" name="0"><b>b4-a3</b></a>
+<a href="javascript:to(11)" class="l1" name="0"><b>6.g3-f4 </b></a>
+<a href="javascript:to(12)" class="l1" name="0"><b>g7-f6</b></a>
+<a href="javascript:to(13)" class="l1" name="0"><b>7.a1-b2 </b></a>
+<a href="javascript:to(14)" class="l1" name="0"><b>f8-g7</b></a>
+<a href="javascript:to(15)" class="l1" name="0"><b>8.d2-c3 </b></a>
+<a href="javascript:to(16)" class="l1" name="0"><b>g5-h4</b></a>
+<a href="javascript:to(17)" class="l1" name="0"><b>9.e1-d2 </b></a>
+<a href="javascript:to(18)" class="l1" name="0"><b>f6-g5</b></a>
+<a href="javascript:to(19)" class="l1" name="0"><b>10.d4-c5 </b></a>
+<br><br><center><img src="dgrm1.png" width=250 height=250></center><br>
+
+<a href="javascript:to(20)" class="l1" name="0"><b>h4-g3</b></a>
+Откровенная игра на ничью  
+<a href="javascript:to(21)" class="l1" name="0"><b>11.f2:f6 </b></a>
+<a href="javascript:to(22)" class="l1" name="0"><b>g7:g3</b></a>
+<a href="javascript:to(23)" class="l1" name="0"><b>12.h2:f4 </b></a>
+<a href="javascript:to(24)" class="l1" name="0"><b>c7-b6</b></a>
+<a href="javascript:to(25)" class="l1" name="0"><b>13.a5:c7 </b></a>
+<a href="javascript:to(26)" class="l1" name="0"><b>d8:f2</b></a>
+<a href="javascript:to(27)" class="l1" name="0"><b>14.g1:e3 </b></a>
+<a href="javascript:to(28)" class="l1" name="0"><b>h8-g7</b></a>
+<a href="javascript:to(29)" class="l1" name="0"><b>15.e3-d4 </b></a>
+<br><br><center><img src="dgrm2.png" width=250 height=250></center><br>
+
+<a href="javascript:to(30)" class="l1" name="0"><b>b8-c7?</b></a>
+<a href="javascript:to(31)" class="l1" name="0"><b>16.d4-c5 </b></a>
+[#]Момент когда главный проспект Красноярска поплыл:(  
+<a href="javascript:to(32)" class="l1" name="0"><b>g7-f6?</b></a>
+<a href="javascript:to(33)" class="l1" name="0"><b>17.c3-d4 </b></a>
+<br><br><center><img src="dgrm3.png" width=250 height=250></center><br>
+ 
+<a href="javascript:to(34)" class="l1" name="0"><b>f6-g5??</b></a>
+Ужасный ход, ну конечно надо cd6 и там демонстрировать свой защитный интеллект  
+<a href="javascript:to(35)" class="l1" name="0"><b>18.d4-e5 </b></a>
+<a href="javascript:to(36)" class="l1" name="0"><b>g5:e3</b></a>
+<a href="javascript:to(37)" class="l1" name="0"><b>19.d2:f4 </b></a>
+<a href="javascript:to(38)" class="l1" name="0"><b>e7-f6</b></a>
+<a href="javascript:to(39)" class="l1" name="0"><b>20.e5:g7 </b></a>
+<a href="javascript:to(40)" class="l1" name="0"><b>h6:f8</b></a>
+<a href="javascript:to(41)" class="l1" name="0"><b>21.f4-e5 </b></a>
+<a href="javascript:to(42)" class="l1" name="0"><b>c7-b6</b></a>
+<a href="javascript:to(43)" class="l1" name="0"><b>22.c5-d6 </b></a>
+<a href="javascript:to(44)" class="l1" name="0"><b>b6-c5</b></a>
+<a href="javascript:to(45)" class="l1" name="0"><b>23.d6:b4 </b></a>
+<a href="javascript:to(46)" class="l1" name="0"><b>a3:c5</b></a>
+<a href="javascript:to(47)" class="l1" name="0"><b>24.e5-f6!! </b></a>
+<a href="javascript:to(48)" class="l1" name="0"><b>a7-b6</b></a>
+<a href="javascript:to(49)" class="l1" name="0"><b>25.b2-c3 </b></a>
+<a href="javascript:to(50)" class="l1" name="0"><b>b6-a5</b></a>
+<a href="javascript:to(51)" class="l1" name="0"><b>26.c1-d2 </b></a>
+<a href="javascript:to(52)" class="l1" name="0"><b>c5-b4</b></a>
+<a href="javascript:to(53)" class="l1" name="0"><b>27.c3-d4 </b></a>
+<a href="javascript:to(54)" class="l1" name="0"><b>b4-a3</b></a>
+<a href="javascript:to(55)" class="l1" name="0"><b>28.d2-c3 </b></a>
+x
+Блестящая партия от VIKAN!!!
+Не простила Тариса за 3 плохих хода подряд  
+
+<b>2-0
+</b><br>
+<p align=right><font size=-1><i>Scripts of the program the Aurora are used <a href="http://aurora.shashki.com" target="_blank"><font color=red><u>Site Aurora Borealis</u></I></font></A><br></font></body></html>
+</div></td></tr><table></body></html>
